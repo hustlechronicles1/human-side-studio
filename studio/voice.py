@@ -42,7 +42,7 @@ def narrate(scenes, voice, speed, workdir):
     chunks, durations, speech = [], [], []
     sr = 24000
     for i, scene in enumerate(scenes):
-        samples, sr = engine.create(scene["text"], voice=voice, speed=speed, lang="en-us")
+        samples, sr = engine.create(scene.get("say") or scene["text"], voice=voice, speed=speed, lang="en-us")
         samples = _trim(np.asarray(samples, dtype=np.float32), sr)
         pause = scene.get("pause", config.SCENE_PAUSE)
         padded = np.concatenate([samples, np.zeros(int(pause * sr), dtype=np.float32)])

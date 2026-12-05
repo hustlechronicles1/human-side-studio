@@ -53,6 +53,9 @@ Turns a short script into a finished YouTube Short, for free:
 - `pace` (optional): `{"pause": 0.15, "transition": 0.35, "tail": 0.3}` for a faster cut (defaults are slower).
 - `loop` (optional): `true` keeps the end short and the music fades quick, so the Short replays smoothly.
 - `pinned_comment`, `source` (optional): added to the upload sheet / description.
+- `visual: "chat"` (per scene): a generated text-message screen instead of stock, e.g.
+  `"chat": {"name": "Babe", "messages": [{"from": "me", "text": "I GOT THE JOB!!!", "at": 0}, {"from": "them", "text": "k", "at": 1.2, "typing": 0.6}]}`
+- `say` (optional, per scene): what the narrator says when it should differ from the caption (e.g. "eighty-six percent" vs "86%").
 - `allow` (optional, per scene): words like `"happy"` that the mood filter would otherwise skip.
 - `pin` / `exclude` (optional, per scene): lock or ban a specific stock item, e.g. `"pin": "photo:7346682"`.
   The upload sheet lists the ref of every visual used.

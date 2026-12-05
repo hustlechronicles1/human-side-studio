@@ -119,10 +119,15 @@ def for_episode(ep, workdir, visuals=None):
     if not spec:
         return None
     idx = max(0, int(spec.get("scene", 1)) - 1)
+    scene = ep["scenes"][idx]
     if visuals:
         vis = visuals[idx]
+    elif scene.get("visual") == "chat":
+        from . import chat
+        workdir.mkdir(parents=True, exist_ok=True)
+        vis = {"path": chat.still(scene["chat"], workdir / "thumb-chat.png"), "kind": "chat"}
     else:
-        vis = media.pick(ep["scenes"][idx], idx, ep["id"], set(), 30)
+        vis = media.pick(scene, idx, ep["id"], set(), 30)
     out = config.OUT_DIR / f"{ep['id']}-thumbnail.jpg"
     config.OUT_DIR.mkdir(exist_ok=True)
     workdir.mkdir(parents=True, exist_ok=True)

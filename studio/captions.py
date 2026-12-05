@@ -118,7 +118,7 @@ def _hook_events(hook, until, gold_ass):
     return out
 
 
-def build(scenes, starts, speech, header, path, hook=None):
+def build(scenes, starts, speech, header, path, hook=None, hide=()):
     gold = config.BRAND_GOLD
     gold_ass = f"&H00{gold[4:6]}{gold[2:4]}{gold[0:2]}&"      # ASS colours are BGR
     lines = [
@@ -141,8 +141,20 @@ def build(scenes, starts, speech, header, path, hook=None):
         lines.extend(_hook_events(hook, until, gold_ass))
         header_from = until
     if header:
-        lines.append(f"Dialogue: 1,{_ass_time(header_from)},{_ass_time(total_end)},Head,,0,0,0,,"
-                     f"{{\\fad(300,400)}}{_clean(header)}")
+        # the title line stays up, except while a chat screen is showing (it would sit on the chat's header bar)
+        segments, cur = [], header_from
+        for h0, h1 in sorted(hide):
+            if h1 <= cur:
+                continue
+            if h0 > cur:
+                segments.append((cur, h0))
+            cur = max(cur, h1)
+        if cur < total_end:
+            segments.append((cur, total_end))
+        for a0, a1 in segments:
+            if a1 - a0 >= 0.4:
+                lines.append(f"Dialogue: 1,{_ass_time(a0)},{_ass_time(a1)},Head,,0,0,0,,"
+                             f"{{\\fad(250,250)}}{_clean(header)}")
 
     for k, scene in enumerate(scenes):
         words = _clean(scene["text"]).split()

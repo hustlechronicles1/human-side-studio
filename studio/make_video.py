@@ -7,7 +7,7 @@ import json
 import random
 import shutil
 
-from . import ambient, captions, config, edit, media, thumbnail, voice
+from . import ambient, captions, chat, config, edit, media, thumbnail, voice
 
 REQUIRED = ("id", "title", "description", "scenes")
 
@@ -18,8 +18,13 @@ def load(path):
     if missing:
         raise SystemExit(f"{path}: missing {', '.join(missing)}")
     for i, s in enumerate(ep["scenes"]):
-        if not s.get("text") or not s.get("query"):
-            raise SystemExit(f"{path}: scene {i + 1} needs both 'text' and 'query'")
+        if not s.get("text"):
+            raise SystemExit(f"{path}: scene {i + 1} needs 'text'")
+        if s.get("visual") == "chat":
+            if not s.get("chat", {}).get("messages"):
+                raise SystemExit(f"{path}: chat scene {i + 1} needs chat.messages")
+        elif not s.get("query"):
+            raise SystemExit(f"{path}: scene {i + 1} needs 'query' (or visual: chat)")
     return ep
 
 
@@ -73,11 +78,17 @@ def make(path, offline=False):
     used, credits, clips, transitions, visuals = set(), [], [], [], []
     for i, scene in enumerate(scenes):
         need = lengths[i]
-        vis = media.placeholder(scene, i, workdir) if offline else media.pick(scene, i, vid, used, need)
+        clip = workdir / f"clip-{i:02d}.mp4"
+        if scene.get("visual") == "chat":
+            chat.render(scene["chat"], need, clip)
+            vis = {"path": chat.still(scene["chat"], workdir / f"chat-{i:02d}.png"), "kind": "chat", "credit": None}
+        else:
+            vis = media.placeholder(scene, i, workdir) if offline else media.pick(scene, i, vid, used, need)
         credits.append(vis["credit"])
         visuals.append(vis)
-        clip = workdir / f"clip-{i:02d}.mp4"
-        if vis["kind"] == "video":
+        if vis["kind"] == "chat":
+            pass
+        elif vis["kind"] == "video":
             edit.video_clip(vis["path"], need, clip, speed=scene.get("speed", 0.9))
         else:
             motion = scene.get("motion") or config.MOTIONS[i % len(config.MOTIONS)]
@@ -86,7 +97,8 @@ def make(path, offline=False):
         transitions.append(scene.get("transition") or config.TRANSITIONS[i % len(config.TRANSITIONS)])
         print(f"  scene {i + 1}/{len(scenes)}: {vis['kind']} {need:.2f}s", flush=True)
 
-    ass = captions.build(scenes, starts, speech, ep.get("header", ""), workdir / "captions.ass", ep.get("hook"))
+    hide = [(offsets[i], offsets[i] + lengths[i]) for i, s in enumerate(scenes) if s.get("visual") == "chat"]
+    ass = captions.build(scenes, starts, speech, ep.get("header", ""), workdir / "captions.ass", ep.get("hook"), hide)
     music = pick_music(ep, total, workdir)
     config.OUT_DIR.mkdir(exist_ok=True)
     out = config.OUT_DIR / f"{vid}.mp4"
