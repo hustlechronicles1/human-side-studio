@@ -76,7 +76,10 @@ def make(path, offline=False):
     starts, offsets, lengths, total = edit.timeline(durations)
 
     used, credits, clips, transitions, visuals = set(), [], [], [], []
+    reserved = [s["pin"] for s in scenes if s.get("pin")]   # pinned shots can't be grabbed by earlier scenes
     for i, scene in enumerate(scenes):
+        if not scene.get("pin") and reserved:
+            scene = {**scene, "exclude": scene.get("exclude", []) + reserved}
         need = lengths[i]
         clip = workdir / f"clip-{i:02d}.mp4"
         if scene.get("visual") == "chat":

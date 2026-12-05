@@ -84,7 +84,8 @@
       "motion": "zoom_in",
       "exclude": [
         "video:245932",
-        "photo:1867933"
+        "photo:1867933",
+        "photo:7440402"
       ]
     },
     {
@@ -152,7 +153,8 @@
       "exclude": [
         "photo:10565690",
         "photo:4670255"
-      ]
+      ],
+      "pin": "photo:4568761"
     },
     {
       "text": "The antidote sounds too simple: tell them what you appreciate about them, every single day.",
@@ -175,7 +177,8 @@
       "exclude": [
         "photo:1850074",
         "photo:9288111"
-      ]
+      ],
+      "pin": "photo:7247484"
     },
     {
       "text": "Has anyone ever talked to you like that? Tell me below.",

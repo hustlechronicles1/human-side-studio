@@ -62,7 +62,8 @@
       "exclude": [
         "video:81073",
         "photo:10524209"
-      ]
+      ],
+      "pin": "photo:10205230"
     },
     {
       "text": "What they do next says a lot about your relationship.",
@@ -82,7 +83,7 @@
     },
     {
       "text": "Do they look up and say, 'Oh, nice'?",
-      "query": "couple smiling at each other",
+      "query": "couple laughing outdoors",
       "visual": "photo",
       "motion": "zoom_in",
       "allow": [
@@ -92,12 +93,20 @@
         "love"
       ],
       "fallback_queries": [
-        "couple laughing together",
-        "couple happy talking"
+        "couple talking smiling",
+        "couple happy walk"
       ],
       "exclude": [
         "photo:7145528",
-        "photo:1355619"
+        "photo:1355619",
+        "photo:2300103"
+      ],
+      "avoid": [
+        "bed",
+        "bedroom",
+        "lying",
+        "kiss",
+        "sensual"
       ]
     },
     {
