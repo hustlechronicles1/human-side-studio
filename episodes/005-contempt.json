@@ -70,19 +70,21 @@
       ],
       "exclude": [
         "photo:3616244"
-      ]
+      ],
+      "pin": "photo:9929726"
     },
     {
       "text": "Because of what it predicts.",
-      "query": "couple back to back",
+      "query": "sad couple",
       "visual": "photo",
       "fallback_queries": [
-        "couple not talking",
-        "couple sad sofa"
+        "couple silence",
+        "lonely couple"
       ],
       "motion": "zoom_in",
       "exclude": [
-        "video:245932"
+        "video:245932",
+        "photo:1867933"
       ]
     },
     {
@@ -107,7 +109,8 @@
       ],
       "exclude": [
         "photo:6683668"
-      ]
+      ],
+      "pin": "photo:2006207"
     },
     {
       "text": "It was contempt. Eye-rolling. Sarcasm. Mocking.",
@@ -120,7 +123,8 @@
       ],
       "exclude": [
         "photo:590490"
-      ]
+      ],
+      "pin": "photo:19063"
     },
     {
       "text": "He found it was the number one predictor of divorce.",
@@ -133,24 +137,26 @@
       ],
       "exclude": [
         "photo:10201747"
-      ]
+      ],
+      "pin": "photo:9826062"
     },
     {
       "text": "Because contempt says, 'I'm better than you.'",
-      "query": "smug man",
+      "query": "arrogant businessman",
       "visual": "photo",
       "motion": "zoom_in",
       "fallback_queries": [
-        "arrogant man",
-        "man looking down"
+        "proud man portrait",
+        "man disdain"
       ],
       "exclude": [
-        "photo:10565690"
+        "photo:10565690",
+        "photo:4670255"
       ]
     },
     {
       "text": "The antidote sounds too simple: tell them what you appreciate about them, every single day.",
-      "query": "couple kitchen",
+      "query": "couple smiling",
       "visual": "photo",
       "motion": "pan_left",
       "allow": [
@@ -163,11 +169,12 @@
         "fun"
       ],
       "fallback_queries": [
-        "couple cooking",
-        "couple breakfast home"
+        "happy couple home",
+        "couple hug kitchen"
       ],
       "exclude": [
-        "photo:1850074"
+        "photo:1850074",
+        "photo:9288111"
       ]
     },
     {

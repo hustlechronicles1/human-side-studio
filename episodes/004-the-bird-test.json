@@ -47,7 +47,7 @@
   "scenes": [
     {
       "text": "Point out a bird to your partner.",
-      "query": "bird on branch",
+      "query": "robin",
       "visual": "photo",
       "allow": [
         "bird",
@@ -55,12 +55,13 @@
         "wildlife"
       ],
       "fallback_queries": [
-        "small bird",
-        "robin bird"
+        "sparrow",
+        "songbird branch"
       ],
       "motion": "zoom_in",
       "exclude": [
-        "video:81073"
+        "video:81073",
+        "photo:10524209"
       ]
     },
     {
@@ -81,7 +82,7 @@
     },
     {
       "text": "Do they look up and say, 'Oh, nice'?",
-      "query": "couple talking smiling",
+      "query": "couple smiling at each other",
       "visual": "photo",
       "motion": "zoom_in",
       "allow": [
@@ -91,11 +92,12 @@
         "love"
       ],
       "fallback_queries": [
-        "couple laughing home",
+        "couple laughing together",
         "couple happy talking"
       ],
       "exclude": [
-        "photo:7145528"
+        "photo:7145528",
+        "photo:1355619"
       ]
     },
     {
@@ -109,7 +111,8 @@
       ],
       "exclude": [
         "photo:6600903"
-      ]
+      ],
+      "pin": "photo:9634985"
     },
     {
       "text": "Psychologist John Gottman watched newlyweds handle tiny moments like this.",
@@ -158,7 +161,8 @@
       ],
       "exclude": [
         "photo:10201747"
-      ]
+      ],
+      "pin": "photo:6606115"
     },
     {
       "text": "It's never about the bird. It's about whether they turn toward you.",
