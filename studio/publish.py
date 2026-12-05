@@ -48,7 +48,8 @@ def publish(path, force=False):
 
 def main(args):
     if args and args[0].strip():
-        publish(args[0].strip(), force=True)
+        for path in args[0].replace(",", " ").split():
+            publish(path, force=True)
         return
     done = 0
     for path in sorted(config.EPISODES_DIR.glob("*.json")):

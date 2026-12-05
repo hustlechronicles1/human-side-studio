@@ -4,29 +4,190 @@
   "title": "If Your Partner Talks to You Like This, Pay Attention",
   "header": "The #1 predictor of divorce",
   "loop": true,
-  "pace": {"pause": 0.15, "transition": 0.35, "tail": 0.3},
+  "pace": {
+    "pause": 0.15,
+    "transition": 0.35,
+    "tail": 0.3
+  },
   "description": "If your partner talks to you with sarcasm, eye-rolls or mocking, pay attention. Relationship researcher John Gottman watched thousands of couples argue and found contempt to be the number one predictor of divorce, because it says 'I'm better than you.' The antidote is simpler than you'd think.\n\nFollow The Human Side for more on the things we feel but rarely talk about.",
   "source": "The Gottman Institute, The Four Horsemen: Contempt",
-  "tags": ["contempt in relationships", "signs of a toxic relationship", "gottman four horsemen", "predictor of divorce", "eye rolling", "sarcasm in relationships", "relationship advice", "psychology facts", "the human side"],
-  "hashtags": ["relationships", "redflags", "shorts"],
+  "tags": [
+    "contempt in relationships",
+    "signs of a toxic relationship",
+    "gottman four horsemen",
+    "predictor of divorce",
+    "eye rolling",
+    "sarcasm in relationships",
+    "relationship advice",
+    "psychology facts",
+    "the human side"
+  ],
+  "hashtags": [
+    "relationships",
+    "redflags",
+    "shorts"
+  ],
   "pinned_comment": "Has someone ever talked to you like this? 👇",
-  "thumbnail": {"scene": 1, "tag": "PAY ATTENTION", "lines": ["IF THEY TALK", "*LIKE THIS...*"]},
+  "thumbnail": {
+    "scene": 1,
+    "tag": "PAY ATTENTION",
+    "lines": [
+      "IF THEY TALK",
+      "*LIKE THIS...*"
+    ]
+  },
   "voice": "af_heart",
   "speed": 1.0,
   "scenes": [
-    {"text": "If your partner talks to you like this, pay attention.", "visual": "chat", "chat": {"name": "Babe", "messages": [
-      {"from": "me", "text": "I made dinner tonight", "at": 0.0},
-      {"from": "them", "text": "Wow. You finally did something right.", "at": 0.6, "typing": 0.45}]}},
-    {"text": "Not because it's rude.", "query": "upset woman", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["sad woman face", "hurt woman"]},
-    {"text": "Because of what it predicts.", "query": "couple arguing", "visual": "video", "fallback_queries": ["couple fight", "couple argument"]},
-    {"text": "Relationship researcher John Gottman watched thousands of couples argue.", "query": "couple argument home", "visual": "photo", "motion": "pan_right", "fallback_queries": ["angry couple", "couple arguing"]},
-    {"text": "The biggest warning sign wasn't yelling.", "query": "man shouting", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["angry man yelling", "shouting"]},
-    {"text": "It was contempt. Eye-rolling. Sarcasm. Mocking.", "query": "woman rolling eyes", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["annoyed woman", "woman eye roll"]},
-    {"text": "He found it was the number one predictor of divorce.", "query": "wedding ring removed", "visual": "photo", "motion": "zoom_out", "fallback_queries": ["wedding ring table", "divorce"]},
-    {"text": "Because contempt says, 'I'm better than you.'", "query": "arrogant man", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["man looking down", "serious man portrait"]},
-    {"text": "The antidote sounds too simple: tell them what you appreciate about them, every single day.", "query": "couple cooking together", "visual": "photo", "motion": "pan_left", "allow": ["happy", "smile", "smiling", "laugh", "laughing", "love", "fun"], "fallback_queries": ["couple kitchen smiling", "couple breakfast"]},
-    {"text": "Has anyone ever talked to you like that? Tell me below.", "visual": "chat", "chat": {"name": "Babe", "messages": [
-      {"from": "me", "text": "I made dinner tonight", "at": 0.0},
-      {"from": "them", "text": "Wow. You finally did something right.", "at": 0.0}]}}
+    {
+      "text": "If your partner talks to you like this, pay attention.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "messages": [
+          {
+            "from": "me",
+            "text": "I made dinner tonight",
+            "at": 0.0
+          },
+          {
+            "from": "them",
+            "text": "Wow. You finally did something right.",
+            "at": 0.6,
+            "typing": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "text": "Not because it's rude.",
+      "query": "hurt woman",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "sad woman crying",
+        "upset woman"
+      ],
+      "exclude": [
+        "photo:3616244"
+      ]
+    },
+    {
+      "text": "Because of what it predicts.",
+      "query": "couple back to back",
+      "visual": "photo",
+      "fallback_queries": [
+        "couple not talking",
+        "couple sad sofa"
+      ],
+      "motion": "zoom_in",
+      "exclude": [
+        "video:245932"
+      ]
+    },
+    {
+      "text": "Relationship researcher John Gottman watched thousands of couples argue.",
+      "query": "couple argument home",
+      "visual": "photo",
+      "motion": "pan_right",
+      "fallback_queries": [
+        "angry couple",
+        "couple arguing"
+      ],
+      "pin": "photo:7440402"
+    },
+    {
+      "text": "The biggest warning sign wasn't yelling.",
+      "query": "angry man yelling",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "man shouting angry",
+        "furious man"
+      ],
+      "exclude": [
+        "photo:6683668"
+      ]
+    },
+    {
+      "text": "It was contempt. Eye-rolling. Sarcasm. Mocking.",
+      "query": "annoyed woman",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "woman rolling eyes",
+        "irritated woman"
+      ],
+      "exclude": [
+        "photo:590490"
+      ]
+    },
+    {
+      "text": "He found it was the number one predictor of divorce.",
+      "query": "divorce",
+      "visual": "photo",
+      "motion": "zoom_out",
+      "fallback_queries": [
+        "divorce papers",
+        "wedding ring table"
+      ],
+      "exclude": [
+        "photo:10201747"
+      ]
+    },
+    {
+      "text": "Because contempt says, 'I'm better than you.'",
+      "query": "smug man",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "arrogant man",
+        "man looking down"
+      ],
+      "exclude": [
+        "photo:10565690"
+      ]
+    },
+    {
+      "text": "The antidote sounds too simple: tell them what you appreciate about them, every single day.",
+      "query": "couple kitchen",
+      "visual": "photo",
+      "motion": "pan_left",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "laugh",
+        "laughing",
+        "love",
+        "fun"
+      ],
+      "fallback_queries": [
+        "couple cooking",
+        "couple breakfast home"
+      ],
+      "exclude": [
+        "photo:1850074"
+      ]
+    },
+    {
+      "text": "Has anyone ever talked to you like that? Tell me below.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "messages": [
+          {
+            "from": "me",
+            "text": "I made dinner tonight",
+            "at": 0.0
+          },
+          {
+            "from": "them",
+            "text": "Wow. You finally did something right.",
+            "at": 0.0
+          }
+        ]
+      }
+    }
   ]
 }

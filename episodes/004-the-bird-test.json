@@ -3,26 +3,194 @@
   "format": "short",
   "title": "The Bird Test: Would Your Partner Pass?",
   "header": "The bird test",
-  "hook": {"lines": ["THE", "*BIRD TEST*"]},
+  "hook": {
+    "lines": [
+      "THE",
+      "*BIRD TEST*"
+    ]
+  },
   "loop": true,
-  "pace": {"pause": 0.15, "transition": 0.35, "tail": 0.3},
+  "pace": {
+    "pause": 0.15,
+    "transition": 0.35,
+    "tail": 0.3
+  },
   "description": "Point out a bird to your partner. What they do next says a lot about your relationship. In John Gottman's study of newlyweds, couples still married six years later had turned toward each other's small bids for attention 86% of the time. Couples who divorced did it only 33% of the time.\n\nFollow The Human Side for more on the things we feel but rarely talk about.",
   "source": "The Gottman Institute, An Introduction to Emotional Bids and Trust",
-  "tags": ["bird test", "bird test relationship", "bids for connection", "gottman", "relationship test", "relationship advice", "couples", "psychology facts", "the human side"],
-  "hashtags": ["birdtest", "relationships", "shorts"],
+  "tags": [
+    "bird test",
+    "bird test relationship",
+    "bids for connection",
+    "gottman",
+    "relationship test",
+    "relationship advice",
+    "couples",
+    "psychology facts",
+    "the human side"
+  ],
+  "hashtags": [
+    "birdtest",
+    "relationships",
+    "shorts"
+  ],
   "pinned_comment": "Be honest: did your partner pass the bird test? 👇",
-  "thumbnail": {"scene": 4, "tag": "THE BIRD TEST", "lines": ["WOULD THEY", "*PASS?*"]},
+  "thumbnail": {
+    "scene": 4,
+    "tag": "THE BIRD TEST",
+    "lines": [
+      "WOULD THEY",
+      "*PASS?*"
+    ]
+  },
   "voice": "af_heart",
   "speed": 1.0,
   "scenes": [
-    {"text": "Point out a bird to your partner.", "query": "bird window", "visual": "video", "allow": ["bird", "animal", "wildlife"], "fallback_queries": ["bird on windowsill", "small bird branch"]},
-    {"text": "What they do next says a lot about your relationship.", "query": "couple sitting sofa", "visual": "video", "allow": ["happy", "smile", "smiling", "love"], "fallback_queries": ["couple on couch", "couple living room"]},
-    {"text": "Do they look up and say, 'Oh, nice'?", "query": "couple looking out window", "visual": "photo", "motion": "zoom_in", "allow": ["happy", "smile", "smiling", "love"], "fallback_queries": ["couple window", "couple looking together"]},
-    {"text": "Or keep scrolling their phone?", "query": "man on phone ignoring woman", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["couple phone ignoring", "couple on phones"]},
-    {"text": "Psychologist John Gottman watched newlyweds handle tiny moments like this.", "query": "newlyweds couple", "visual": "photo", "motion": "pan_right", "allow": ["happy", "smile", "smiling", "love"], "fallback_queries": ["wedding couple", "bride and groom"]},
-    {"text": "Six years later, the couples still together had responded 86% of the time.", "say": "Six years later, the couples still together had responded eighty-six percent of the time.", "query": "old couple holding hands", "visual": "photo", "motion": "zoom_out", "allow": ["happy", "smile", "smiling", "love"], "fallback_queries": ["couple holding hands", "elderly couple"]},
-    {"text": "The couples who divorced? Only 33%.", "say": "The couples who divorced? Only thirty-three percent.", "query": "wedding ring table", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["ring on table", "wedding ring alone"]},
-    {"text": "It's never about the bird. It's about whether they turn toward you.", "query": "couple hugging", "visual": "photo", "motion": "zoom_in", "allow": ["happy", "smile", "smiling", "love"], "fallback_queries": ["couple embrace", "couple cuddle"]},
-    {"text": "Try it today, then tell me in the comments: did yours pass?", "query": "birds flying sky", "visual": "video", "allow": ["bird", "animal", "wildlife"], "fallback_queries": ["bird flying", "flock of birds"]}
+    {
+      "text": "Point out a bird to your partner.",
+      "query": "bird on branch",
+      "visual": "photo",
+      "allow": [
+        "bird",
+        "animal",
+        "wildlife"
+      ],
+      "fallback_queries": [
+        "small bird",
+        "robin bird"
+      ],
+      "motion": "zoom_in",
+      "exclude": [
+        "video:81073"
+      ]
+    },
+    {
+      "text": "What they do next says a lot about your relationship.",
+      "query": "couple sitting sofa",
+      "visual": "video",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love"
+      ],
+      "fallback_queries": [
+        "couple on couch",
+        "couple living room"
+      ],
+      "pin": "video:245932"
+    },
+    {
+      "text": "Do they look up and say, 'Oh, nice'?",
+      "query": "couple talking smiling",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love"
+      ],
+      "fallback_queries": [
+        "couple laughing home",
+        "couple happy talking"
+      ],
+      "exclude": [
+        "photo:7145528"
+      ]
+    },
+    {
+      "text": "Or keep scrolling their phone?",
+      "query": "couple smartphone",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "couple phones bed",
+        "man smartphone woman bored"
+      ],
+      "exclude": [
+        "photo:6600903"
+      ]
+    },
+    {
+      "text": "Psychologist John Gottman watched newlyweds handle tiny moments like this.",
+      "query": "newlyweds couple",
+      "visual": "photo",
+      "motion": "pan_right",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love"
+      ],
+      "fallback_queries": [
+        "wedding couple",
+        "bride and groom"
+      ],
+      "pin": "photo:1867547"
+    },
+    {
+      "text": "Six years later, the couples still together had responded 86% of the time.",
+      "say": "Six years later, the couples still together had responded eighty-six percent of the time.",
+      "query": "old couple holding hands",
+      "visual": "photo",
+      "motion": "zoom_out",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love"
+      ],
+      "fallback_queries": [
+        "couple holding hands",
+        "elderly couple"
+      ],
+      "pin": "photo:6750227"
+    },
+    {
+      "text": "The couples who divorced? Only 33%.",
+      "say": "The couples who divorced? Only thirty-three percent.",
+      "query": "broken heart",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "sad woman alone",
+        "wedding ring alone"
+      ],
+      "exclude": [
+        "photo:10201747"
+      ]
+    },
+    {
+      "text": "It's never about the bird. It's about whether they turn toward you.",
+      "query": "couple hugging",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love"
+      ],
+      "fallback_queries": [
+        "couple embrace",
+        "couple cuddle"
+      ],
+      "pin": "photo:5929944"
+    },
+    {
+      "text": "Try it today, then tell me in the comments: did yours pass?",
+      "query": "birds flying sky",
+      "visual": "video",
+      "allow": [
+        "bird",
+        "animal",
+        "wildlife"
+      ],
+      "fallback_queries": [
+        "bird flying",
+        "flock of birds"
+      ],
+      "pin": "video:43612"
+    }
   ]
 }

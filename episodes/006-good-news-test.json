@@ -4,30 +4,216 @@
   "title": "How They React to Your Good News Says a Lot",
   "header": "The good news test",
   "loop": true,
-  "pace": {"pause": 0.15, "transition": 0.35, "tail": 0.3},
+  "pace": {
+    "pause": 0.15,
+    "transition": 0.35,
+    "tail": 0.3
+  },
   "description": "You share your biggest news and they reply 'k.' Psychologist Shelly Gable studied how couples respond to good news and found four styles. People whose partners cheered them on were happier in their relationships and less likely to break up. Here's the one reply that makes the difference.\n\nFollow The Human Side for more on the things we feel but rarely talk about.",
   "source": "Gable et al. (2004, 2006), Journal of Personality and Social Psychology",
-  "tags": ["how partner reacts to good news", "active constructive responding", "relationship test", "relationship red flags", "relationship advice", "couples", "psychology facts", "human psychology", "the human side"],
-  "hashtags": ["relationships", "relationshipadvice", "shorts"],
+  "tags": [
+    "how partner reacts to good news",
+    "active constructive responding",
+    "relationship test",
+    "relationship red flags",
+    "relationship advice",
+    "couples",
+    "psychology facts",
+    "human psychology",
+    "the human side"
+  ],
+  "hashtags": [
+    "relationships",
+    "relationshipadvice",
+    "shorts"
+  ],
   "pinned_comment": "What did your partner say to your last good news? 👇",
-  "thumbnail": {"scene": 1, "tag": "THE GOOD NEWS TEST", "lines": ["BIGGEST NEWS.", "*THEY SAID 'K'*"]},
+  "thumbnail": {
+    "scene": 1,
+    "tag": "THE GOOD NEWS TEST",
+    "lines": [
+      "BIGGEST NEWS.",
+      "*THEY SAID 'K'*"
+    ]
+  },
   "voice": "af_heart",
   "speed": 1.0,
   "scenes": [
-    {"text": "You tell them your biggest news. They reply, 'k.'", "say": "You tell them your biggest news. They reply, 'kay.'", "visual": "chat", "chat": {"name": "Babe", "messages": [
-      {"from": "me", "text": "I GOT THE JOB!!!", "at": 0.0},
-      {"from": "them", "text": "k", "at": 1.2, "typing": 0.6}]}},
-    {"text": "Research says that reply can matter more than how they handle your bad days.", "query": "sad woman phone", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["disappointed woman phone", "woman looking at phone"]},
-    {"text": "Psychologist Shelly Gable studied how couples react to good news.", "query": "couple talking couch", "visual": "video", "allow": ["smile", "smiling", "happy"], "fallback_queries": ["couple conversation home", "couple talking"]},
-    {"text": "She found four ways people respond.", "query": "couple coffee talking", "visual": "photo", "motion": "pan_right", "allow": ["smile", "smiling", "happy"], "fallback_queries": ["couple cafe", "two people talking"]},
-    {"text": "Ignore it.", "query": "woman ignoring man phone", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["couple ignoring each other", "bored couple phone"]},
-    {"text": "Shoot it down.", "query": "skeptical man", "visual": "photo", "motion": "zoom_in", "fallback_queries": ["man frowning", "doubtful man"]},
-    {"text": "Say 'that's nice,' and move on.", "query": "bored man", "visual": "photo", "motion": "zoom_out", "fallback_queries": ["indifferent man", "man bored couch"]},
-    {"text": "Or get genuinely excited and ask questions.", "query": "excited couple", "visual": "photo", "motion": "zoom_in", "allow": ["happy", "smile", "smiling", "laugh", "laughing", "excited", "joy", "joyful", "love"], "fallback_queries": ["couple celebrating", "woman excited hug"]},
-    {"text": "People whose partners cheered them on were happier, and less likely to break up.", "query": "happy couple laughing", "visual": "video", "allow": ["happy", "smile", "smiling", "laugh", "laughing", "love", "fun", "joy"], "fallback_queries": ["couple laughing together", "couple having fun"]},
-    {"text": "So next time, try: 'Wait, tell me everything.'", "query": "couple talking cafe", "visual": "photo", "motion": "pan_left", "allow": ["happy", "smile", "smiling", "love"], "fallback_queries": ["couple conversation cafe", "couple listening"]},
-    {"text": "What did your partner say to your last good news? Tell me below.", "visual": "chat", "chat": {"name": "Babe", "messages": [
-      {"from": "me", "text": "I GOT THE JOB!!!", "at": 0.0},
-      {"from": "them", "text": "k", "at": 0.0}]}}
+    {
+      "text": "You tell them your biggest news. They reply, 'k.'",
+      "say": "You tell them your biggest news. They reply, 'kay.'",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "messages": [
+          {
+            "from": "me",
+            "text": "I GOT THE JOB!!!",
+            "at": 0.0
+          },
+          {
+            "from": "them",
+            "text": "k",
+            "at": 1.2,
+            "typing": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "text": "Research says that reply can matter more than how they handle your bad days.",
+      "query": "sad woman phone",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "disappointed woman phone",
+        "woman looking at phone"
+      ],
+      "pin": "photo:5560212"
+    },
+    {
+      "text": "Psychologist Shelly Gable studied how couples react to good news.",
+      "query": "couple talking couch",
+      "visual": "video",
+      "allow": [
+        "smile",
+        "smiling",
+        "happy"
+      ],
+      "fallback_queries": [
+        "couple conversation home",
+        "couple talking"
+      ],
+      "pin": "photo:1355619"
+    },
+    {
+      "text": "She found four ways people respond.",
+      "query": "couple coffee talking",
+      "visual": "photo",
+      "motion": "pan_right",
+      "allow": [
+        "smile",
+        "smiling",
+        "happy"
+      ],
+      "fallback_queries": [
+        "couple cafe",
+        "two people talking"
+      ],
+      "pin": "photo:10319314"
+    },
+    {
+      "text": "Ignore it.",
+      "query": "man using smartphone",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "man staring at phone",
+        "man phone couch"
+      ],
+      "exclude": [
+        "photo:1850074"
+      ]
+    },
+    {
+      "text": "Shoot it down.",
+      "query": "skeptical man",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "man frowning",
+        "doubtful man"
+      ],
+      "pin": "photo:10581278"
+    },
+    {
+      "text": "Say 'that's nice,' and move on.",
+      "query": "bored man",
+      "visual": "photo",
+      "motion": "zoom_out",
+      "fallback_queries": [
+        "indifferent man",
+        "man bored couch"
+      ],
+      "pin": "photo:1850204"
+    },
+    {
+      "text": "Or get genuinely excited and ask questions.",
+      "query": "excited couple",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "laugh",
+        "laughing",
+        "excited",
+        "joy",
+        "joyful",
+        "love"
+      ],
+      "fallback_queries": [
+        "couple celebrating",
+        "woman excited hug"
+      ],
+      "pin": "photo:1343949"
+    },
+    {
+      "text": "People whose partners cheered them on were happier, and less likely to break up.",
+      "query": "happy couple laughing",
+      "visual": "video",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "laugh",
+        "laughing",
+        "love",
+        "fun",
+        "joy"
+      ],
+      "fallback_queries": [
+        "couple laughing together",
+        "couple having fun"
+      ],
+      "pin": "video:231762"
+    },
+    {
+      "text": "So next time, try: 'Wait, tell me everything.'",
+      "query": "couple talking cafe",
+      "visual": "photo",
+      "motion": "pan_left",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love"
+      ],
+      "fallback_queries": [
+        "couple conversation cafe",
+        "couple listening"
+      ],
+      "pin": "photo:7086823"
+    },
+    {
+      "text": "What did your partner say to your last good news? Tell me below.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "messages": [
+          {
+            "from": "me",
+            "text": "I GOT THE JOB!!!",
+            "at": 0.0
+          },
+          {
+            "from": "them",
+            "text": "k",
+            "at": 0.0
+          }
+        ]
+      }
+    }
   ]
 }
