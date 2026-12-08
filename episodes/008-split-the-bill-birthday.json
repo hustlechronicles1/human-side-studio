@@ -95,7 +95,8 @@
       ],
       "exclude": [
         "photo:3240961"
-      ]
+      ],
+      "pin": "photo:6274178"
     },
     {
       "text": "When the bill came, I offered to pay my half.",
@@ -108,7 +109,8 @@
       ],
       "exclude": [
         "photo:7411977"
-      ]
+      ],
+      "pin": "photo:10092714"
     },
     {
       "text": "He said, 'No, no, it's fine.'",
@@ -169,16 +171,17 @@
     {
       "text": "He actually thought that was generous.",
       "say": "[chuckle] He actually thought that was generous.",
-      "query": "unimpressed woman",
+      "query": "facepalm",
       "visual": "photo",
       "motion": "zoom_in",
       "fallback_queries": [
-        "woman eye roll",
-        "skeptical woman face"
+        "woman facepalm",
+        "frustrated woman"
       ],
       "exclude": [
         "photo:8364265",
-        "photo:19063"
+        "photo:19063",
+        "photo:10538161"
       ]
     },
     {

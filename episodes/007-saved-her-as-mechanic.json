@@ -63,17 +63,28 @@
     },
     {
       "text": "He was asleep right next to me.",
-      "query": "man sleeping bed",
+      "query": "man sleeping bedroom",
       "visual": "photo",
       "exclude": [
         "video:233390",
-        "photo:6518913"
+        "photo:6518913",
+        "photo:7805933"
       ],
       "fallback_queries": [
-        "man asleep night",
-        "sleeping man"
+        "couple sleeping bed",
+        "man asleep pillow"
       ],
-      "motion": "zoom_in"
+      "motion": "zoom_in",
+      "avoid": [
+        "forest",
+        "nature",
+        "outdoor",
+        "tree",
+        "kiss",
+        "sensual",
+        "lingerie",
+        "nude"
+      ]
     },
     {
       "text": "So I did something I'm not proud of.",

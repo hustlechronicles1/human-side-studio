@@ -115,6 +115,8 @@ def make(path, offline=False):
                        and scene["chat"].get("name", "Babe") == scenes[i - 1]["chat"].get("name", "Babe"))
         if same_thread:
             transitions.append(("fade", 0.04))          # same conversation: a clean cut, like a real phone
+        elif scene.get("visual") == "chat" and i > 0 and scenes[i - 1].get("visual") == "chat":
+            transitions.append("fade")                  # switching chats: soft fade, never a black flash
         else:
             transitions.append(scene.get("transition") or config.TRANSITIONS[i % len(config.TRANSITIONS)])
         print(f"  scene {i + 1}/{len(scenes)}: {vis['kind']} {need:.2f}s", flush=True)
