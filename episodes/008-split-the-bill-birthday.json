@@ -1,0 +1,177 @@
+{
+  "id": "008-split-the-bill-birthday",
+  "format": "short",
+  "loop": false,
+  "pace": {
+    "pause": 0.12,
+    "transition": 0.3,
+    "tail": 0.5
+  },
+  "layout": {
+    "caption_y": 1420,
+    "chat_limit_y": 1320
+  },
+  "voice_engine": "turbo",
+  "voice_style": {
+    "ref": null,
+    "temperature": 0.8
+  },
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title": "He Made Me Split the Bill on My Birthday",
+  "header": "Split the bill?",
+  "description": "He picked the restaurant, ordered the wine, told me 'no, no, it's fine'... then texted me my half on the way home. On my birthday. So who's wrong here?\n\nDramatized story. Follow The Human Side for more on the things we feel but rarely talk about.",
+  "tags": [
+    "split the bill",
+    "first date who pays",
+    "birthday dinner",
+    "relationship drama",
+    "text message story",
+    "storytime",
+    "who is wrong",
+    "relationships",
+    "the human side"
+  ],
+  "hashtags": [
+    "relationships",
+    "storytime",
+    "shorts"
+  ],
+  "pinned_comment": "Who's wrong here? Be honest 👇",
+  "thumbnail": {
+    "scene": 1,
+    "tag": "ON MY BIRTHDAY",
+    "lines": [
+      "YOUR HALF",
+      "*IS $86*"
+    ]
+  },
+  "scenes": [
+    {
+      "text": "He asked me to split the bill. On my birthday.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "time": "11:42 PM",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Your half is $86 btw",
+            "at": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "We'd been dating for eight months.",
+      "query": "couple restaurant dinner",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling",
+        "love",
+        "laugh"
+      ],
+      "fallback_queries": [
+        "couple dinner date",
+        "romantic dinner"
+      ]
+    },
+    {
+      "text": "He picked the restaurant. He ordered the wine.",
+      "query": "red wine pouring",
+      "visual": "video",
+      "fallback_queries": [
+        "wine glass restaurant",
+        "wine glasses"
+      ]
+    },
+    {
+      "text": "When the bill came, I offered to pay my half.",
+      "query": "restaurant bill",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "receipt table",
+        "paying bill restaurant"
+      ]
+    },
+    {
+      "text": "He said, 'No, no, it's fine.'",
+      "query": "man smiling restaurant",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": [
+        "happy",
+        "smile",
+        "smiling"
+      ],
+      "fallback_queries": [
+        "couple restaurant talking",
+        "man dinner smiling"
+      ]
+    },
+    {
+      "text": "Then, in the taxi home, he sent this.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": []
+      }
+    },
+    {
+      "text": "I said, 'It was my birthday.'",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {
+            "from": "me",
+            "text": "It was my birthday.",
+            "at": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "text": "He said, 'I know. That's why I paid for the cake.'",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {
+            "from": "them",
+            "text": "I know. That's why I paid for the cake.",
+            "at": 0.6,
+            "typing": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "text": "He actually thought that was generous.",
+      "say": "[chuckle] He actually thought that was generous.",
+      "query": "woman disbelief",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "shocked woman",
+        "woman confused face"
+      ]
+    },
+    {
+      "text": "So who's wrong here? Be honest.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": []
+      }
+    }
+  ]
+}

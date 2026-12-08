@@ -16,7 +16,11 @@ def _ass_time(t):
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
+TAGS = re.compile(r"\[(clear throat|sigh|shush|cough|groan|sniff|gasp|chuckle|laugh)\]\s*", re.I)
+
+
 def _clean(text):
+    text = TAGS.sub("", text)
     return text.replace("{", "(").replace("}", ")").replace("\\", "/").replace("\n", " ")
 
 
@@ -180,7 +184,7 @@ def build(scenes, starts, speech, header, path, hook=None, hide=()):
                     pieces.append(f"{{\\c{gold_ass}}}{word}{{\\c&H00FFFFFF&}}" if m == j else word)
                 pop = "{\\fscx84\\fscy84\\t(0,90,\\fscx100\\fscy100)}" if j == 0 else ""
                 lines.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Cap,,0,0,0,,"
-                             f"{{\\pos({config.WIDTH // 2},1180)}}{pop}{' '.join(pieces)}")
+                             f"{{\\pos({config.WIDTH // 2},{config.CAPTION_Y})}}{pop}{' '.join(pieces)}")
             idx += len(chunk)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path

@@ -1,0 +1,138 @@
+{
+  "id": "009-best-friend-liked-his-photo",
+  "format": "short",
+  "loop": false,
+  "pace": {
+    "pause": 0.12,
+    "transition": 0.3,
+    "tail": 0.5
+  },
+  "layout": {
+    "caption_y": 1420,
+    "chat_limit_y": 1320
+  },
+  "voice_engine": "turbo",
+  "voice_style": {
+    "ref": null,
+    "temperature": 0.8
+  },
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title": "My Best Friend Liked His Photo From 2019",
+  "header": "A photo from 2019",
+  "description": "My best friend liked my boyfriend's photo from 2019 at 2 A.M. She said her thumb slipped. Then my boyfriend texted me something that changed the whole story.\n\nDramatized story. Follow The Human Side for more on the things we feel but rarely talk about.",
+  "tags": [
+    "best friend betrayal",
+    "liked old photo",
+    "deep like",
+    "relationship drama",
+    "text message story",
+    "storytime",
+    "friendship",
+    "relationships",
+    "the human side"
+  ],
+  "hashtags": [
+    "relationshipdrama",
+    "storytime",
+    "shorts"
+  ],
+  "pinned_comment": "Confront her, or quietly let her go? 👇",
+  "thumbnail": {
+    "scene": 1,
+    "tag": "2:13 AM",
+    "lines": [
+      "A PHOTO",
+      "*FROM 2019*"
+    ]
+  },
+  "scenes": [
+    {
+      "text": "My best friend just liked my boyfriend's photo from 2019.",
+      "visual": "chat",
+      "chat": {
+        "name": "Bestie",
+        "time": "2:13 AM",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Why did you just like Mike's photo from 2019?",
+            "at": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "Not a new one. 2019. You have to scroll for ages to find it.",
+      "say": "Not a new one. Twenty nineteen. You have to scroll for ages to find it.",
+      "query": "scrolling phone dark",
+      "visual": "video",
+      "fallback_queries": [
+        "phone scrolling night",
+        "hand scrolling smartphone"
+      ]
+    },
+    {
+      "text": "She was typing for a long time. Then this.",
+      "visual": "chat",
+      "chat": {
+        "name": "Bestie",
+        "continue": true,
+        "messages": [
+          {
+            "from": "them",
+            "text": "omg my thumb slipped lol",
+            "at": 2.0,
+            "typing": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "text": "Her thumb slipped. Two hundred posts deep.",
+      "say": "[sigh] Her thumb slipped. Two hundred posts deep.",
+      "query": "suspicious woman",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "woman suspicious face",
+        "skeptical woman"
+      ]
+    },
+    {
+      "text": "Then my boyfriend texted me this.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "time": "2:21 AM",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Why is your best friend asking what I'm doing this weekend?",
+            "at": 0.5,
+            "typing": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "text": "He's not the one I should be worried about.",
+      "query": "shocked woman phone",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "woman reading phone shocked",
+        "surprised woman phone"
+      ]
+    },
+    {
+      "text": "Would you confront her, or quietly let her go?",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": []
+      }
+    }
+  ]
+}

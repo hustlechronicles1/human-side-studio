@@ -32,5 +32,8 @@ TRANSITIONS = ["fade", "smoothleft", "fade", "smoothup", "fadeblack", "slideleft
 MOTIONS = ["zoom_in", "pan_right", "zoom_out", "pan_left", "zoom_in", "pan_up"]
 
 # Look
+CAPTION_Y = 1180         # centre line of the word-by-word captions
+CHAT_LIMIT_Y = 1090      # chat threads scroll to stay above this
+LAYOUT_DEFAULTS = {"caption_y": CAPTION_Y, "chat_limit_y": CHAT_LIMIT_Y}
 BRAND_GOLD = "F5B700"    # RGB hex, matches the channel banner
 MUSIC_VOLUME = 0.11

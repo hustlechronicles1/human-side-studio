@@ -1,0 +1,180 @@
+{
+  "id": "007-saved-her-as-mechanic",
+  "format": "short",
+  "loop": false,
+  "pace": {
+    "pause": 0.12,
+    "transition": 0.3,
+    "tail": 0.5
+  },
+  "layout": {
+    "caption_y": 1420,
+    "chat_limit_y": 1320
+  },
+  "voice_engine": "turbo",
+  "voice_style": {
+    "ref": null,
+    "temperature": 0.8
+  },
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title": "He Saved Her Number as 'Mechanic'",
+  "header": "Saved as 'Mechanic'",
+  "description": "My boyfriend saved her number as 'Mechanic.' I found out at 1 A.M. What happened when I replied from his phone changed everything... and now I don't know who to tell first.\n\nDramatized story. Follow The Human Side for more on the things we feel but rarely talk about.",
+  "tags": [
+    "relationship drama",
+    "cheating story",
+    "saved her number as",
+    "boyfriend cheating",
+    "text message story",
+    "storytime",
+    "relationships",
+    "the human side"
+  ],
+  "hashtags": [
+    "relationships",
+    "storytime",
+    "shorts"
+  ],
+  "pinned_comment": "Who would you tell first: her or him? 👇",
+  "thumbnail": {
+    "scene": 1,
+    "tag": "1:07 AM",
+    "lines": [
+      "SAVED AS",
+      "*'MECHANIC'*"
+    ]
+  },
+  "scenes": [
+    {
+      "text": "My boyfriend saved her number as 'Mechanic.'",
+      "visual": "chat",
+      "chat": {
+        "name": "Mechanic",
+        "time": "1:07 AM",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Are you home yet? I miss you already.",
+            "at": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "He was asleep right next to me.",
+      "query": "woman phone bed night",
+      "visual": "video",
+      "exclude": [
+        "video:233390"
+      ],
+      "fallback_queries": [
+        "woman awake phone dark",
+        "girl phone bed"
+      ]
+    },
+    {
+      "text": "So I did something I'm not proud of.",
+      "say": "[sigh] So I did something I'm not proud of.",
+      "query": "hand phone dark",
+      "visual": "video",
+      "fallback_queries": [
+        "smartphone night hand",
+        "phone screen dark"
+      ]
+    },
+    {
+      "text": "I replied from his phone.",
+      "visual": "chat",
+      "chat": {
+        "name": "Mechanic",
+        "continue": true,
+        "messages": [
+          {
+            "from": "me",
+            "text": "Who is this?",
+            "at": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "text": "She said, 'Very funny. It's me, babe.'",
+      "visual": "chat",
+      "chat": {
+        "name": "Mechanic",
+        "continue": true,
+        "messages": [
+          {
+            "from": "them",
+            "text": "Very funny. It's me, babe.",
+            "at": 0.5,
+            "typing": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "text": "So I asked one more question.",
+      "visual": "chat",
+      "chat": {
+        "name": "Mechanic",
+        "continue": true,
+        "messages": [
+          {
+            "from": "me",
+            "text": "How long have we been together?",
+            "at": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "text": "'Two years in March. Why?'",
+      "say": "Two years in March. Why?",
+      "visual": "chat",
+      "chat": {
+        "name": "Mechanic",
+        "continue": true,
+        "messages": [
+          {
+            "from": "them",
+            "text": "Two years in March. Why?",
+            "at": 0.35,
+            "typing": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "text": "He and I have been together for three.",
+      "say": "[gasp] He and I... have been together for three.",
+      "query": "shocked woman",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "fallback_queries": [
+        "surprised woman face",
+        "woman shock"
+      ]
+    },
+    {
+      "text": "So she has no idea about me either.",
+      "query": "woman sitting alone dark",
+      "visual": "photo",
+      "motion": "zoom_out",
+      "fallback_queries": [
+        "sad woman alone night",
+        "lonely woman"
+      ]
+    },
+    {
+      "text": "Do I tell her first, or him? What would you do?",
+      "visual": "chat",
+      "chat": {
+        "name": "Mechanic",
+        "continue": true,
+        "messages": []
+      }
+    }
+  ]
+}

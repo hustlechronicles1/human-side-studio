@@ -21,8 +21,9 @@ def load(path):
         if not s.get("text"):
             raise SystemExit(f"{path}: scene {i + 1} needs 'text'")
         if s.get("visual") == "chat":
-            if not s.get("chat", {}).get("messages"):
-                raise SystemExit(f"{path}: chat scene {i + 1} needs chat.messages")
+            c = s.get("chat", {})
+            if not c.get("messages") and not c.get("continue"):
+                raise SystemExit(f"{path}: chat scene {i + 1} needs chat.messages (or continue: true)")
         elif not s.get("query"):
             raise SystemExit(f"{path}: scene {i + 1} needs 'query' (or visual: chat)")
     return ep
@@ -69,13 +70,17 @@ def make(path, offline=False):
     scenes = ep["scenes"]
     pace = {**config.PACE_DEFAULTS, **ep.get("pace", {})}
     config.SCENE_PAUSE, config.TRANSITION, config.END_TAIL = pace["pause"], pace["transition"], pace["tail"]
+    layout = {**config.LAYOUT_DEFAULTS, **ep.get("layout", {})}
+    config.CAPTION_Y, config.CHAT_LIMIT_Y = int(layout["caption_y"]), int(layout["chat_limit_y"])
     print(f"== {vid}: {ep['title']} ({len(scenes)} scenes, pace {pace})", flush=True)
 
     narration, durations, speech = voice.narrate(
-        scenes, ep.get("voice", config.DEFAULT_VOICE), ep.get("speed", config.DEFAULT_SPEED), workdir)
+        scenes, ep.get("voice", config.DEFAULT_VOICE), ep.get("speed", config.DEFAULT_SPEED), workdir,
+        engine=ep.get("voice_engine", "kokoro"), style=ep.get("voice_style"))
     starts, offsets, lengths, total = edit.timeline(durations)
 
     used, credits, clips, transitions, visuals = set(), [], [], [], []
+    threads = {}                                             # running chat conversations, by contact name
     reserved = [s["pin"] for s in scenes if s.get("pin")]   # pinned shots can't be grabbed by earlier scenes
     for i, scene in enumerate(scenes):
         if not scene.get("pin") and reserved:
@@ -83,8 +88,16 @@ def make(path, offline=False):
         need = lengths[i]
         clip = workdir / f"clip-{i:02d}.mp4"
         if scene.get("visual") == "chat":
-            chat.render(scene["chat"], need, clip)
-            vis = {"path": chat.still(scene["chat"], workdir / f"chat-{i:02d}.png"), "kind": "chat", "credit": None}
+            spec = dict(scene["chat"])
+            name = spec.get("name", "Babe")
+            if spec.get("continue") and name in threads:
+                prior = threads[name]
+                spec.setdefault("time", prior.get("time"))
+                spec.setdefault("status", prior.get("status", "online"))
+                spec["messages"] = [{**m, "at": 0.0, "typing": 0} for m in prior["messages"]] + spec.get("messages", [])
+            threads[name] = spec
+            chat.render(spec, need, clip)
+            vis = {"path": chat.still(spec, workdir / f"chat-{i:02d}.png"), "kind": "chat", "credit": None}
         else:
             vis = media.placeholder(scene, i, workdir) if offline else media.pick(scene, i, vid, used, need)
         credits.append(vis["credit"])

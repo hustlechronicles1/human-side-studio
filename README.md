@@ -56,6 +56,11 @@ Turns a short script into a finished YouTube Short, for free:
 - `visual: "chat"` (per scene): a generated text-message screen instead of stock, e.g.
   `"chat": {"name": "Babe", "messages": [{"from": "me", "text": "I GOT THE JOB!!!", "at": 0}, {"from": "them", "text": "k", "at": 1.2, "typing": 0.6}]}`
 - `say` (optional, per scene): what the narrator says when it should differ from the caption (e.g. "eighty-six percent" vs "86%").
+- `voice_engine` (optional): `"kokoro"` (default), `"turbo"` (Chatterbox Turbo: expressive, understands [sigh] [gasp]
+  [laugh] [chuckle] in `say`) or `"standard"` (Chatterbox with an emotion dial). `voice_style`: `{"ref": null | "af_heart",
+  "exaggeration": 0.75, "cfg": 0.3}`; `ref` clones a Kokoro voice or a .wav, null uses the model's own voice.
+- `layout` (optional): `{"caption_y": 1420, "chat_limit_y": 1320}` for chat-heavy stories.
+- Chat scenes can carry a conversation across lines with `"continue": true` (same `name`), and show `"time": "1:07 AM"`.
 - `allow` (optional, per scene): words like `"happy"` that the mood filter would otherwise skip.
 - `pin` / `exclude` (optional, per scene): lock or ban a specific stock item, e.g. `"pin": "photo:7346682"`.
   The upload sheet lists the ref of every visual used.

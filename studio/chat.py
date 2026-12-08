@@ -100,16 +100,32 @@ def _base(spec):
     return img
 
 
+def _pill(text):
+    font = _font("SemiBold", 34)
+    w, h = int(font.getlength(text)) + 48, 58
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=29, fill=(36, 39, 47, 255))
+    d.text((w / 2, h / 2), text, font=font, fill=GREY + (255,), anchor="mm")
+    return img
+
+
 def _layout(spec):
     items, y = [], FIRST_MSG_Y
+    if spec.get("time"):
+        pill = _pill(spec["time"])
+        items.append({"kind": "pill", "sprite": pill, "x": (W - pill.width) // 2, "y": y, "start": 0.0, "me": False,
+                      "h": pill.height})
+        y += pill.height + 30
     for m in spec.get("messages", []):
         me = m.get("from", "me") == "me"
         sprite = _bubble(m["text"], me)
         x = W - SIDE - sprite.width if me else SIDE
         at = float(m.get("at", 0))
         if not me and m.get("typing"):
-            items.append({"kind": "typing", "x": SIDE, "y": y, "start": max(0.0, at - float(m["typing"])), "end": at})
-        items.append({"kind": "msg", "sprite": sprite, "x": x, "y": y, "start": at, "me": me})
+            items.append({"kind": "typing", "x": SIDE, "y": y, "start": max(0.0, at - float(m["typing"])), "end": at,
+                          "h": 116})
+        items.append({"kind": "msg", "sprite": sprite, "x": x, "y": y, "start": at, "me": me, "h": sprite.height})
         y += sprite.height + 30
     return items
 
@@ -118,10 +134,36 @@ def _ease(t):
     return 1 - (1 - max(0.0, min(1.0, t))) ** 3
 
 
+HEADER_H = TOP_Y + 172
+
+
+def _scroll(items, t, final=False):
+    """How far the thread has scrolled up at time t (eases in as each new message needs room)."""
+    off = 0.0
+    for it in sorted(items, key=lambda i: i["start"]):
+        if not final and t < it["start"]:
+            break
+        if it["kind"] == "typing" and (final or t >= it["end"]):
+            continue
+        need = max(0.0, it["y"] + it["h"] - config.CHAT_LIMIT_Y)
+        if need > off:
+            age = 1.0 if (final or it["start"] <= 0) else (t - it["start"]) / 0.22
+            off += (need - off) * _ease(age)
+    return off
+
+
 def _frame(base, items, t, final=False):
     img = base.copy()
+    header = base.crop((0, 0, W, HEADER_H))
+    off = int(round(_scroll(items, t, final)))
     for it in items:
+        it = {**it, "y": it["y"] - off}
+        if it["y"] + it.get("h", 0) < HEADER_H - 40:
+            continue
         if not final and t < it["start"]:
+            continue
+        if it["kind"] == "pill":
+            img.alpha_composite(it["sprite"], (it["x"], it["y"]))
             continue
         if it["kind"] == "typing":
             if final or t >= it["end"]:
@@ -140,6 +182,7 @@ def _frame(base, items, t, final=False):
         ox = it["x"] + (it["sprite"].width - sprite.width if it["me"] else 0)
         oy = it["y"] + (it["sprite"].height - sprite.height) // 2
         img.alpha_composite(sprite, (int(ox), int(oy)))
+    img.paste(header, (0, 0))                      # messages scroll underneath the header bar
     return img
 
 
@@ -150,11 +193,7 @@ def render(spec, seconds, out_path):
     enc = _encoder(out_path)
     for i in range(n):
         t = i / FPS
-        frame = np.asarray(_frame(base, items, t).convert("RGB"))[:, :, ::-1]
-        z = 1.0 + 0.045 * (i / (n - 1))                     # slow push-in so the screen isn't static
-        m = cv2.getRotationMatrix2D((W / 2, H * 0.42), 0, z)
-        frame = cv2.warpAffine(np.ascontiguousarray(frame), m, (W, H), flags=cv2.INTER_LINEAR,
-                               borderMode=cv2.BORDER_REPLICATE)
+        frame = np.ascontiguousarray(np.asarray(_frame(base, items, t).convert("RGB"))[:, :, ::-1])
         enc.stdin.write(frame.tobytes())
     enc.stdin.close()
     if enc.wait() != 0:
