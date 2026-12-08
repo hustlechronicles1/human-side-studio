@@ -1,0 +1,55 @@
+name: Voice samples
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg
+        timeout-minutes: 10
+        run: |
+          for i in 1 2 3; do
+            if timeout 150 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+
+      - name: Install studio packages
+        run: pip install -r requirements.txt
+
+      - name: Install Chatterbox (CPU) in its own environment
+        run: |
+          python -m venv .cbvenv
+          .cbvenv/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          .cbvenv/bin/pip install -q chatterbox-tts==0.1.7
+
+      - name: Cache voice models
+        uses: actions/cache@v4
+        with:
+          path: |
+            models
+            ~/.cache/huggingface
+          key: voices-kokoro-v1.0-chatterbox-0.1.7
+
+      - name: Render samples
+        run: python -m studio.voice_samples .cbvenv/bin/python
+
+      - name: Publish samples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete voice-samples --yes --cleanup-tag || true
+          gh release create voice-samples out/samples/*.mp3 --prerelease --title "Voice samples" --notes "Same lines, different voices."
