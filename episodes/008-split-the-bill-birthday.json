@@ -77,25 +77,37 @@
       "fallback_queries": [
         "couple dinner date",
         "romantic dinner"
-      ]
+      ],
+      "pin": "photo:4766195"
     },
     {
       "text": "He picked the restaurant. He ordered the wine.",
-      "query": "red wine pouring",
-      "visual": "video",
+      "query": "wine glasses toast",
+      "visual": "photo",
       "fallback_queries": [
-        "wine glass restaurant",
-        "wine glasses"
+        "red wine glass",
+        "glasses of wine dinner"
+      ],
+      "motion": "zoom_in",
+      "avoid": [
+        "bottle",
+        "label"
+      ],
+      "exclude": [
+        "photo:3240961"
       ]
     },
     {
       "text": "When the bill came, I offered to pay my half.",
-      "query": "restaurant bill",
+      "query": "receipt",
       "visual": "photo",
       "motion": "zoom_in",
       "fallback_queries": [
-        "receipt table",
-        "paying bill restaurant"
+        "restaurant check",
+        "bill paper"
+      ],
+      "exclude": [
+        "photo:7411977"
       ]
     },
     {
@@ -111,7 +123,8 @@
       "fallback_queries": [
         "couple restaurant talking",
         "man dinner smiling"
-      ]
+      ],
+      "pin": "photo:1281282"
     },
     {
       "text": "Then, in the taxi home, he sent this.",
@@ -156,12 +169,16 @@
     {
       "text": "He actually thought that was generous.",
       "say": "[chuckle] He actually thought that was generous.",
-      "query": "woman disbelief",
+      "query": "unimpressed woman",
       "visual": "photo",
       "motion": "zoom_in",
       "fallback_queries": [
-        "shocked woman",
-        "woman confused face"
+        "woman eye roll",
+        "skeptical woman face"
+      ],
+      "exclude": [
+        "photo:8364265",
+        "photo:19063"
       ]
     },
     {

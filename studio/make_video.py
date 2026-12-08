@@ -110,7 +110,13 @@ def make(path, offline=False):
             motion = scene.get("motion") or config.MOTIONS[i % len(config.MOTIONS)]
             edit.photo_clip(vis["path"], need, motion, clip)
         clips.append(clip)
-        transitions.append(scene.get("transition") or config.TRANSITIONS[i % len(config.TRANSITIONS)])
+        same_thread = (scene.get("visual") == "chat" and i > 0 and scenes[i - 1].get("visual") == "chat"
+                       and scene["chat"].get("continue")
+                       and scene["chat"].get("name", "Babe") == scenes[i - 1]["chat"].get("name", "Babe"))
+        if same_thread:
+            transitions.append(("fade", 0.04))          # same conversation: a clean cut, like a real phone
+        else:
+            transitions.append(scene.get("transition") or config.TRANSITIONS[i % len(config.TRANSITIONS)])
         print(f"  scene {i + 1}/{len(scenes)}: {vis['kind']} {need:.2f}s", flush=True)
 
     hide = [(offsets[i], offsets[i] + lengths[i]) for i, s in enumerate(scenes) if s.get("visual") == "chat"]

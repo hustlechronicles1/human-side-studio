@@ -70,7 +70,8 @@
       "fallback_queries": [
         "phone scrolling night",
         "hand scrolling smartphone"
-      ]
+      ],
+      "pin": "video:169445"
     },
     {
       "text": "She was typing for a long time. Then this.",
@@ -82,8 +83,8 @@
           {
             "from": "them",
             "text": "omg my thumb slipped lol",
-            "at": 2.0,
-            "typing": 1.7
+            "at": 1.2,
+            "typing": 1.0
           }
         ]
       }
@@ -91,13 +92,12 @@
     {
       "text": "Her thumb slipped. Two hundred posts deep.",
       "say": "[sigh] Her thumb slipped. Two hundred posts deep.",
-      "query": "suspicious woman",
-      "visual": "photo",
-      "motion": "zoom_in",
-      "fallback_queries": [
-        "woman suspicious face",
-        "skeptical woman"
-      ]
+      "visual": "chat",
+      "chat": {
+        "name": "Bestie",
+        "continue": true,
+        "messages": []
+      }
     },
     {
       "text": "Then my boyfriend texted me this.",
@@ -117,12 +117,16 @@
     },
     {
       "text": "He's not the one I should be worried about.",
-      "query": "shocked woman phone",
+      "query": "serious woman phone dark",
       "visual": "photo",
       "motion": "zoom_in",
       "fallback_queries": [
-        "woman reading phone shocked",
-        "surprised woman phone"
+        "woman looking at phone serious",
+        "woman phone night"
+      ],
+      "exclude": [
+        "photo:15742",
+        "photo:2983550"
       ]
     },
     {

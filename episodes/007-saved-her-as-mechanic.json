@@ -63,15 +63,17 @@
     },
     {
       "text": "He was asleep right next to me.",
-      "query": "woman phone bed night",
-      "visual": "video",
+      "query": "man sleeping bed",
+      "visual": "photo",
       "exclude": [
-        "video:233390"
+        "video:233390",
+        "photo:6518913"
       ],
       "fallback_queries": [
-        "woman awake phone dark",
-        "girl phone bed"
-      ]
+        "man asleep night",
+        "sleeping man"
+      ],
+      "motion": "zoom_in"
     },
     {
       "text": "So I did something I'm not proud of.",
@@ -81,7 +83,8 @@
       "fallback_queries": [
         "smartphone night hand",
         "phone screen dark"
-      ]
+      ],
+      "pin": "video:169445"
     },
     {
       "text": "I replied from his phone.",
@@ -155,7 +158,8 @@
       "fallback_queries": [
         "surprised woman face",
         "woman shock"
-      ]
+      ],
+      "pin": "photo:6787455"
     },
     {
       "text": "So she has no idea about me either.",
@@ -165,7 +169,8 @@
       "fallback_queries": [
         "sad woman alone night",
         "lonely woman"
-      ]
+      ],
+      "pin": "photo:2584128"
     },
     {
       "text": "Do I tell her first, or him? What would you do?",

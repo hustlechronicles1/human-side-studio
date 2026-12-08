@@ -120,7 +120,8 @@ def assemble(clips, transitions, offsets, total, narration, music, ass_path, out
     parts = [f"[{i}:v]settb=AVTB,fps={FPS},format=yuv420p[c{i}]" for i in range(len(clips))]
     last = "c0"
     for k in range(1, len(clips)):
-        parts.append(f"[{last}][c{k}]xfade=transition={transitions[k]}:duration={T}:offset={offsets[k]:.3f}[x{k}]")
+        name, dur = transitions[k] if isinstance(transitions[k], (tuple, list)) else (transitions[k], T)
+        parts.append(f"[{last}][c{k}]xfade=transition={name}:duration={dur}:offset={offsets[k]:.3f}[x{k}]")
         last = f"x{k}"
     # Consistent moody grade: gentle contrast, slightly muted colour, warm highlights / cool shadows
     parts.append(
