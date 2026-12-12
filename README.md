@@ -68,7 +68,7 @@ Turns a short script into a finished YouTube Short, for free:
 ## Choosing stock shots before a render
 
 Run the **Stock candidates** workflow (Actions tab → Stock candidates → Run workflow) with one or more episode
-files, and optionally extra photo searches separated by `|`. It uploads contact sheets (artifact `candidates`):
+files, and optionally extra photo searches separated by `|`. It publishes contact sheets to the `candidates` pre-release:
 12 top candidates per stock scene, each labelled with the ref to paste into that scene's `pin`.
 Locally: `python -m studio.candidates episodes/010-two-tables-away.json "q:woman staring dark"`.
 

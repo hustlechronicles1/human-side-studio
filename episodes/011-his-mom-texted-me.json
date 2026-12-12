@@ -77,7 +77,8 @@
       "fallback_queries": [
         "woman reading phone worried",
         "woman phone morning"
-      ]
+      ],
+      "pin": "photo:7498691"
     },
     {
       "text": "So I asked him.",
@@ -133,7 +134,8 @@
       ],
       "exclude": [
         "photo:1867923"
-      ]
+      ],
+      "pin": "photo:5505598"
     },
     {
       "text": "Then his mom texted again.",
@@ -171,7 +173,8 @@
       ],
       "exclude": [
         "photo:5630886"
-      ]
+      ],
+      "pin": "photo:9929726"
     },
     {
       "text": "Would you wait for him to tell you, or leave first?",

@@ -84,7 +84,8 @@
       "fallback_queries": [
         "couple fight home",
         "couple conflict"
-      ]
+      ],
+      "pin": "photo:7440402"
     },
     {
       "text": "Ten seconds later: 'Wrong chat. Ignore that.'",
@@ -123,7 +124,8 @@
       "fallback_queries": [
         "woman phone dark",
         "serious woman phone"
-      ]
+      ],
+      "pin": "photo:8319783"
     },
     {
       "text": "So I replied, 'You're right. I always do.'",
@@ -176,7 +178,8 @@
       ],
       "exclude": [
         "photo:6486739"
-      ]
+      ],
+      "pin": "photo:5560212"
     },
     {
       "text": "Too harsh, or long overdue?",

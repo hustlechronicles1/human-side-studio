@@ -92,7 +92,8 @@
       "fallback_queries": [
         "couple dinner date night",
         "man woman restaurant"
-      ]
+      ],
+      "pin": "photo:7086823"
     },
     {
       "text": "He didn't see me. So I texted him.",
@@ -149,7 +150,8 @@
       ],
       "exclude": [
         "photo:18615"
-      ]
+      ],
+      "pin": "photo:10529756"
     },
     {
       "text": "So I sent one more.",
@@ -186,7 +188,8 @@
       ],
       "exclude": [
         "photo:7100320"
-      ]
+      ],
+      "pin": "photo:9182458"
     },
     {
       "text": "Would you walk over, or walk out?",
