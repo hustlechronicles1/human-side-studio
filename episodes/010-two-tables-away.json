@@ -1,0 +1,108 @@
+{
+  "id": "010-two-tables-away",
+  "format": "short",
+  "loop": false,
+  "pace": {"pause": 0.12, "transition": 0.3, "tail": 0.5},
+  "layout": {"caption_y": 1420, "chat_limit_y": 1320},
+  "voice_engine": "turbo",
+  "voice_style": {"ref": null, "temperature": 0.8},
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title": "He Said He Was Stuck at Work. I Was Two Tables Away",
+  "header": "Stuck at work?",
+  "description": "He texted me that he was stuck at the office. I was having dinner with my sister when he walked into the same restaurant... with someone else. So I texted him.\n\nDramatized story. Follow The Human Side for more on the things we feel but rarely talk about.",
+  "tags": [
+    "relationship drama",
+    "caught lying",
+    "boyfriend cheating",
+    "stuck at work",
+    "text message story",
+    "storytime",
+    "relationships",
+    "the human side"
+  ],
+  "hashtags": ["relationshipdrama", "storytime", "shorts"],
+  "pinned_comment": "Walk over or walk out? 👇",
+  "thumbnail": {"scene": 1, "tag": "8:42 PM", "lines": ["TWO TABLES", "*AWAY*"]},
+  "scenes": [
+    {
+      "text": "He said he was stuck at work. I was two tables away.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "time": "8:42 PM",
+        "messages": [
+          {"from": "them", "text": "Still at the office. Don't wait up.", "at": 0}
+        ]
+      }
+    },
+    {
+      "text": "I was at dinner with my sister when he walked in. With someone else.",
+      "query": "couple restaurant night",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": ["food", "happy", "smile", "smiling", "laugh", "laughing"],
+      "avoid": ["wedding", "bride", "elderly", "senior", "old", "label", "bottle", "kiss"],
+      "exclude": ["photo:4766195", "photo:1281282"],
+      "fallback_queries": ["couple dinner date night", "man woman restaurant"]
+    },
+    {
+      "text": "He didn't see me. So I texted him.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "me", "text": "How's work?", "at": 0.3}
+        ]
+      }
+    },
+    {
+      "text": "He replied, 'So busy. Still at my desk.'",
+      "say": "He replied... So busy. Still at my desk.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "them", "text": "So busy. Still at my desk.", "at": 0.45, "typing": 0.4}
+        ]
+      }
+    },
+    {
+      "text": "I watched him type it. She was laughing next to him.",
+      "say": "[sigh] I watched him type it. She was laughing next to him.",
+      "query": "angry woman restaurant",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "allow": ["food"],
+      "avoid": ["elderly", "senior", "old", "chef", "kitchen", "cooking"],
+      "fallback_queries": ["woman staring serious", "serious woman night"]
+    },
+    {
+      "text": "So I sent one more.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "me", "text": "Then who's the girl in the red dress?", "at": 0.3}
+        ]
+      }
+    },
+    {
+      "text": "He looked up. Right at me.",
+      "say": "He looked up... right at me.",
+      "query": "shocked man",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "avoid": ["elderly", "senior", "old", "child", "costume", "mask"],
+      "fallback_queries": ["surprised man face", "man shock"]
+    },
+    {
+      "text": "Would you walk over, or walk out?",
+      "visual": "chat",
+      "chat": {"name": "Babe", "continue": true, "messages": []}
+    }
+  ]
+}

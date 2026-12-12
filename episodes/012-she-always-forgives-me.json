@@ -1,0 +1,107 @@
+{
+  "id": "012-she-always-forgives-me",
+  "format": "short",
+  "loop": false,
+  "pace": {"pause": 0.12, "transition": 0.3, "tail": 0.5},
+  "layout": {"caption_y": 1420, "chat_limit_y": 1320},
+  "voice_engine": "turbo",
+  "voice_style": {"ref": null, "temperature": 0.8},
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title": "He Didn't Mean to Send Me This Text",
+  "header": "Wrong chat",
+  "description": "Hours after our fight, my boyfriend sent me a text meant for his friend: 'She'll forgive me. She always does.' Then he told me to ignore it. So I replied.\n\nDramatized story. Follow The Human Side for more on the things we feel but rarely talk about.",
+  "tags": [
+    "relationship drama",
+    "wrong chat",
+    "texted the wrong person",
+    "know your worth",
+    "text message story",
+    "storytime",
+    "relationships",
+    "the human side"
+  ],
+  "hashtags": ["relationshipdrama", "storytime", "shorts"],
+  "pinned_comment": "Too harsh, or long overdue? 👇",
+  "thumbnail": {"scene": 1, "tag": "11:48 PM", "lines": ["SHE ALWAYS", "*FORGIVES ME*"]},
+  "scenes": [
+    {
+      "text": "He sent me this by mistake. It was meant for his friend.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "time": "11:48 PM",
+        "messages": [
+          {"from": "them", "text": "Relax bro. She'll forgive me. She always does.", "at": 0}
+        ]
+      }
+    },
+    {
+      "text": "We'd had a huge fight that afternoon. He swore he was sorry.",
+      "query": "couple argument",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "avoid": ["violence", "violent", "hit", "abuse", "fist", "blood", "slap", "wedding", "elderly", "senior", "old", "office", "business"],
+      "fallback_queries": ["couple fight home", "couple conflict"]
+    },
+    {
+      "text": "Ten seconds later: 'Wrong chat. Ignore that.'",
+      "say": "Ten seconds later... Wrong chat. Ignore that.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "them", "text": "Wrong chat. Ignore that.", "at": 0.45, "typing": 0.4}
+        ]
+      }
+    },
+    {
+      "text": "Ignore that. Like it was a typo.",
+      "say": "[chuckle] Ignore that. Like it was a typo.",
+      "query": "woman looking at phone night",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "exclude": ["photo:5630886"],
+      "avoid": ["elderly", "senior", "old", "office", "laptop", "business"],
+      "fallback_queries": ["woman phone dark", "serious woman phone"]
+    },
+    {
+      "text": "So I replied, 'You're right. I always do.'",
+      "say": "So I replied... You're right. I always do.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "me", "text": "You're right. I always do.", "at": 0.4}
+        ]
+      }
+    },
+    {
+      "text": "'Not this time.'",
+      "say": "Not this time.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "me", "text": "Not this time.", "at": 0.15}
+        ]
+      }
+    },
+    {
+      "text": "Then I blocked him.",
+      "query": "woman window night",
+      "visual": "photo",
+      "motion": "zoom_out",
+      "avoid": ["elderly", "senior", "old", "lingerie", "sensual", "christmas"],
+      "fallback_queries": ["woman alone night city", "woman thinking night"]
+    },
+    {
+      "text": "Too harsh, or long overdue?",
+      "visual": "chat",
+      "chat": {"name": "Babe", "continue": true, "messages": []}
+    }
+  ]
+}

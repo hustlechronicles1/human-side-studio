@@ -1,0 +1,104 @@
+{
+  "id": "011-his-mom-texted-me",
+  "format": "short",
+  "loop": false,
+  "pace": {"pause": 0.12, "transition": 0.3, "tail": 0.5},
+  "layout": {"caption_y": 1420, "chat_limit_y": 1320},
+  "voice_engine": "turbo",
+  "voice_style": {"ref": null, "temperature": 0.8},
+  "voice": "af_heart",
+  "speed": 1.0,
+  "title": "His Mom Texted Me by Mistake",
+  "header": "Wrong person",
+  "description": "His mom sent me a text by mistake at 6 A.M. It was about a move to Canada he had never mentioned. When I asked him, he didn't say no.\n\nDramatized story. Follow The Human Side for more on the things we feel but rarely talk about.",
+  "tags": [
+    "relationship drama",
+    "boyfriend secret",
+    "moving abroad",
+    "japa",
+    "text message story",
+    "storytime",
+    "relationships",
+    "the human side"
+  ],
+  "hashtags": ["relationshipdrama", "storytime", "shorts"],
+  "pinned_comment": "Wait for him to tell you, or leave first? 👇",
+  "thumbnail": {"scene": 1, "tag": "6:15 AM", "lines": ["HIS MOM", "*TEXTED ME*"]},
+  "scenes": [
+    {
+      "text": "His mom sent me this by mistake.",
+      "visual": "chat",
+      "chat": {
+        "name": "His Mom",
+        "time": "6:15 AM",
+        "messages": [
+          {"from": "them", "text": "Has he told her about Canada yet? He leaves in 3 weeks.", "at": 0}
+        ]
+      }
+    },
+    {
+      "text": "Canada? He had never once mentioned Canada.",
+      "query": "confused woman phone",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "avoid": ["elderly", "senior", "old", "office", "laptop", "business"],
+      "fallback_queries": ["woman reading phone worried", "woman phone morning"]
+    },
+    {
+      "text": "So I asked him.",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "time": "6:21 AM",
+        "messages": [
+          {"from": "me", "text": "Are you moving to Canada?", "at": 0.2}
+        ]
+      }
+    },
+    {
+      "text": "He typed for a long time. Then, 'Who told you that?'",
+      "say": "He typed for a long time. Then... Who told you that?",
+      "visual": "chat",
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": [
+          {"from": "them", "text": "Who told you that?", "at": 1.4, "typing": 1.2}
+        ]
+      }
+    },
+    {
+      "text": "Not 'no.' 'Who told you that?'",
+      "say": "[sigh] Not no. Who told you that.",
+      "query": "sad woman bed",
+      "visual": "photo",
+      "motion": "zoom_in",
+      "avoid": ["sick", "hospital", "illness", "elderly", "senior", "old", "lingerie", "sensual"],
+      "fallback_queries": ["woman sitting bed thinking", "upset woman bedroom"]
+    },
+    {
+      "text": "Then his mom texted again.",
+      "visual": "chat",
+      "chat": {
+        "name": "His Mom",
+        "continue": true,
+        "messages": [
+          {"from": "them", "text": "Sorry dear, wrong chat. Please don't tell him I told you.", "at": 0.5, "typing": 0.45}
+        ]
+      }
+    },
+    {
+      "text": "His whole family knew. I was the last to find out.",
+      "query": "woman crying alone",
+      "visual": "photo",
+      "motion": "zoom_out",
+      "avoid": ["funeral", "grave", "cemetery", "elderly", "senior", "old", "hospital"],
+      "fallback_queries": ["sad woman window", "lonely woman"]
+    },
+    {
+      "text": "Would you wait for him to tell you, or leave first?",
+      "visual": "chat",
+      "chat": {"name": "Babe", "continue": true, "messages": []}
+    }
+  ]
+}
