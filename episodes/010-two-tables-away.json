@@ -2,10 +2,20 @@
   "id": "010-two-tables-away",
   "format": "short",
   "loop": false,
-  "pace": {"pause": 0.12, "transition": 0.3, "tail": 0.5},
-  "layout": {"caption_y": 1420, "chat_limit_y": 1320},
+  "pace": {
+    "pause": 0.12,
+    "transition": 0.3,
+    "tail": 0.5
+  },
+  "layout": {
+    "caption_y": 1420,
+    "chat_limit_y": 1320
+  },
   "voice_engine": "turbo",
-  "voice_style": {"ref": null, "temperature": 0.8},
+  "voice_style": {
+    "ref": null,
+    "temperature": 0.8
+  },
   "voice": "af_heart",
   "speed": 1.0,
   "title": "He Said He Was Stuck at Work. I Was Two Tables Away",
@@ -21,9 +31,20 @@
     "relationships",
     "the human side"
   ],
-  "hashtags": ["relationshipdrama", "storytime", "shorts"],
+  "hashtags": [
+    "relationshipdrama",
+    "storytime",
+    "shorts"
+  ],
   "pinned_comment": "Walk over or walk out? 👇",
-  "thumbnail": {"scene": 1, "tag": "8:42 PM", "lines": ["TWO TABLES", "*AWAY*"]},
+  "thumbnail": {
+    "scene": 1,
+    "tag": "8:42 PM",
+    "lines": [
+      "TWO TABLES",
+      "*AWAY*"
+    ]
+  },
   "scenes": [
     {
       "text": "He said he was stuck at work. I was two tables away.",
@@ -32,7 +53,11 @@
         "name": "Babe",
         "time": "8:42 PM",
         "messages": [
-          {"from": "them", "text": "Still at the office. Don't wait up.", "at": 0}
+          {
+            "from": "them",
+            "text": "Still at the office. Don't wait up.",
+            "at": 0
+          }
         ]
       }
     },
@@ -41,10 +66,33 @@
       "query": "couple restaurant night",
       "visual": "photo",
       "motion": "zoom_in",
-      "allow": ["food", "happy", "smile", "smiling", "laugh", "laughing"],
-      "avoid": ["wedding", "bride", "elderly", "senior", "old", "label", "bottle", "kiss"],
-      "exclude": ["photo:4766195", "photo:1281282"],
-      "fallback_queries": ["couple dinner date night", "man woman restaurant"]
+      "allow": [
+        "food",
+        "happy",
+        "smile",
+        "smiling",
+        "laugh",
+        "laughing"
+      ],
+      "avoid": [
+        "wedding",
+        "bride",
+        "elderly",
+        "senior",
+        "old",
+        "label",
+        "bottle",
+        "kiss"
+      ],
+      "exclude": [
+        "photo:1281282",
+        "photo:4766195",
+        "photo:7220015"
+      ],
+      "fallback_queries": [
+        "couple dinner date night",
+        "man woman restaurant"
+      ]
     },
     {
       "text": "He didn't see me. So I texted him.",
@@ -53,7 +101,11 @@
         "name": "Babe",
         "continue": true,
         "messages": [
-          {"from": "me", "text": "How's work?", "at": 0.3}
+          {
+            "from": "me",
+            "text": "How's work?",
+            "at": 0.3
+          }
         ]
       }
     },
@@ -65,7 +117,12 @@
         "name": "Babe",
         "continue": true,
         "messages": [
-          {"from": "them", "text": "So busy. Still at my desk.", "at": 0.45, "typing": 0.4}
+          {
+            "from": "them",
+            "text": "So busy. Still at my desk.",
+            "at": 0.45,
+            "typing": 0.4
+          }
         ]
       }
     },
@@ -75,9 +132,24 @@
       "query": "angry woman restaurant",
       "visual": "photo",
       "motion": "zoom_in",
-      "allow": ["food"],
-      "avoid": ["elderly", "senior", "old", "chef", "kitchen", "cooking"],
-      "fallback_queries": ["woman staring serious", "serious woman night"]
+      "allow": [
+        "food"
+      ],
+      "avoid": [
+        "elderly",
+        "senior",
+        "old",
+        "chef",
+        "kitchen",
+        "cooking"
+      ],
+      "fallback_queries": [
+        "woman staring serious",
+        "serious woman night"
+      ],
+      "exclude": [
+        "photo:18615"
+      ]
     },
     {
       "text": "So I sent one more.",
@@ -86,7 +158,11 @@
         "name": "Babe",
         "continue": true,
         "messages": [
-          {"from": "me", "text": "Then who's the girl in the red dress?", "at": 0.3}
+          {
+            "from": "me",
+            "text": "Then who's the girl in the red dress?",
+            "at": 0.3
+          }
         ]
       }
     },
@@ -96,13 +172,30 @@
       "query": "shocked man",
       "visual": "photo",
       "motion": "zoom_in",
-      "avoid": ["elderly", "senior", "old", "child", "costume", "mask"],
-      "fallback_queries": ["surprised man face", "man shock"]
+      "avoid": [
+        "elderly",
+        "senior",
+        "old",
+        "child",
+        "costume",
+        "mask"
+      ],
+      "fallback_queries": [
+        "surprised man face",
+        "man shock"
+      ],
+      "exclude": [
+        "photo:7100320"
+      ]
     },
     {
       "text": "Would you walk over, or walk out?",
       "visual": "chat",
-      "chat": {"name": "Babe", "continue": true, "messages": []}
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": []
+      }
     }
   ]
 }

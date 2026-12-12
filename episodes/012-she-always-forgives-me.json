@@ -2,10 +2,20 @@
   "id": "012-she-always-forgives-me",
   "format": "short",
   "loop": false,
-  "pace": {"pause": 0.12, "transition": 0.3, "tail": 0.5},
-  "layout": {"caption_y": 1420, "chat_limit_y": 1320},
+  "pace": {
+    "pause": 0.12,
+    "transition": 0.3,
+    "tail": 0.5
+  },
+  "layout": {
+    "caption_y": 1420,
+    "chat_limit_y": 1320
+  },
   "voice_engine": "turbo",
-  "voice_style": {"ref": null, "temperature": 0.8},
+  "voice_style": {
+    "ref": null,
+    "temperature": 0.8
+  },
   "voice": "af_heart",
   "speed": 1.0,
   "title": "He Didn't Mean to Send Me This Text",
@@ -21,9 +31,20 @@
     "relationships",
     "the human side"
   ],
-  "hashtags": ["relationshipdrama", "storytime", "shorts"],
+  "hashtags": [
+    "relationshipdrama",
+    "storytime",
+    "shorts"
+  ],
   "pinned_comment": "Too harsh, or long overdue? 👇",
-  "thumbnail": {"scene": 1, "tag": "11:48 PM", "lines": ["SHE ALWAYS", "*FORGIVES ME*"]},
+  "thumbnail": {
+    "scene": 1,
+    "tag": "11:48 PM",
+    "lines": [
+      "SHE ALWAYS",
+      "*FORGIVES ME*"
+    ]
+  },
   "scenes": [
     {
       "text": "He sent me this by mistake. It was meant for his friend.",
@@ -32,7 +53,11 @@
         "name": "Babe",
         "time": "11:48 PM",
         "messages": [
-          {"from": "them", "text": "Relax bro. She'll forgive me. She always does.", "at": 0}
+          {
+            "from": "them",
+            "text": "Relax bro. She'll forgive me. She always does.",
+            "at": 0
+          }
         ]
       }
     },
@@ -41,8 +66,25 @@
       "query": "couple argument",
       "visual": "photo",
       "motion": "zoom_in",
-      "avoid": ["violence", "violent", "hit", "abuse", "fist", "blood", "slap", "wedding", "elderly", "senior", "old", "office", "business"],
-      "fallback_queries": ["couple fight home", "couple conflict"]
+      "avoid": [
+        "violence",
+        "violent",
+        "hit",
+        "abuse",
+        "fist",
+        "blood",
+        "slap",
+        "wedding",
+        "elderly",
+        "senior",
+        "old",
+        "office",
+        "business"
+      ],
+      "fallback_queries": [
+        "couple fight home",
+        "couple conflict"
+      ]
     },
     {
       "text": "Ten seconds later: 'Wrong chat. Ignore that.'",
@@ -52,7 +94,12 @@
         "name": "Babe",
         "continue": true,
         "messages": [
-          {"from": "them", "text": "Wrong chat. Ignore that.", "at": 0.45, "typing": 0.4}
+          {
+            "from": "them",
+            "text": "Wrong chat. Ignore that.",
+            "at": 0.45,
+            "typing": 0.4
+          }
         ]
       }
     },
@@ -62,9 +109,21 @@
       "query": "woman looking at phone night",
       "visual": "photo",
       "motion": "zoom_in",
-      "exclude": ["photo:5630886"],
-      "avoid": ["elderly", "senior", "old", "office", "laptop", "business"],
-      "fallback_queries": ["woman phone dark", "serious woman phone"]
+      "exclude": [
+        "photo:5630886"
+      ],
+      "avoid": [
+        "elderly",
+        "senior",
+        "old",
+        "office",
+        "laptop",
+        "business"
+      ],
+      "fallback_queries": [
+        "woman phone dark",
+        "serious woman phone"
+      ]
     },
     {
       "text": "So I replied, 'You're right. I always do.'",
@@ -74,7 +133,11 @@
         "name": "Babe",
         "continue": true,
         "messages": [
-          {"from": "me", "text": "You're right. I always do.", "at": 0.4}
+          {
+            "from": "me",
+            "text": "You're right. I always do.",
+            "at": 0.4
+          }
         ]
       }
     },
@@ -86,7 +149,11 @@
         "name": "Babe",
         "continue": true,
         "messages": [
-          {"from": "me", "text": "Not this time.", "at": 0.15}
+          {
+            "from": "me",
+            "text": "Not this time.",
+            "at": 0.15
+          }
         ]
       }
     },
@@ -95,13 +162,30 @@
       "query": "woman window night",
       "visual": "photo",
       "motion": "zoom_out",
-      "avoid": ["elderly", "senior", "old", "lingerie", "sensual", "christmas"],
-      "fallback_queries": ["woman alone night city", "woman thinking night"]
+      "avoid": [
+        "elderly",
+        "senior",
+        "old",
+        "lingerie",
+        "sensual",
+        "christmas"
+      ],
+      "fallback_queries": [
+        "woman alone night city",
+        "woman thinking night"
+      ],
+      "exclude": [
+        "photo:6486739"
+      ]
     },
     {
       "text": "Too harsh, or long overdue?",
       "visual": "chat",
-      "chat": {"name": "Babe", "continue": true, "messages": []}
+      "chat": {
+        "name": "Babe",
+        "continue": true,
+        "messages": []
+      }
     }
   ]
 }

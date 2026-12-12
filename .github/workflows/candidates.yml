@@ -1,0 +1,53 @@
+name: Stock candidates
+
+# Builds contact sheets of the top stock photos for each stock scene, so pins can be chosen before rendering.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Episode files, space or comma separated (e.g. episodes/010-two-tables-away.json)"
+        required: false
+        default: ""
+      queries:
+        description: "Extra photo searches, separated by | (e.g. woman staring dark | man surprised face)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install requests Pillow
+
+      - name: Cache stock searches
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: media-candidates-${{ github.run_id }}
+          restore-keys: media-candidates-
+
+      - name: Build contact sheets
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          QUERIES: ${{ github.event.inputs.queries }}
+          EPISODES: ${{ github.event.inputs.episodes }}
+        run: python -m studio.candidates $EPISODES
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidates
+          path: out/candidates/*.jpg
+          retention-days: 7

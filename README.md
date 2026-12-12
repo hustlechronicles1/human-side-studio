@@ -65,6 +65,13 @@ Turns a short script into a finished YouTube Short, for free:
 - `pin` / `exclude` (optional, per scene): lock or ban a specific stock item, e.g. `"pin": "photo:7346682"`.
   The upload sheet lists the ref of every visual used.
 
+## Choosing stock shots before a render
+
+Run the **Stock candidates** workflow (Actions tab → Stock candidates → Run workflow) with one or more episode
+files, and optionally extra photo searches separated by `|`. It uploads contact sheets (artifact `candidates`):
+12 top candidates per stock scene, each labelled with the ref to paste into that scene's `pin`.
+Locally: `python -m studio.candidates episodes/010-two-tables-away.json "q:woman staring dark"`.
+
 ## Run locally (optional)
 
 ```bash

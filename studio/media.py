@@ -200,37 +200,43 @@ def _score(c, want_words, avoid, want_kind):
     return s
 
 
+def ranked(scene, used=(), need_seconds=3.0):
+    """Every usable candidate for a scene, best first (the pool pick() chooses from)."""
+    want_kind = scene.get("visual", "photo")
+    queries = [scene["query"]] + scene.get("fallback_queries", [])
+    want_words = set().union(*(_words(q) for q in queries[:1]))
+    allow = _words(" ".join(scene.get("allow", [])))
+    avoid = (MOOD_AVOID - want_words - allow) | _words(" ".join(scene.get("avoid", [])))
+    excluded = set(scene.get("exclude", []))
+    pool, seen = [], set()
+    for kind in (want_kind, "photo" if want_kind == "video" else "video"):
+        for query in queries:
+            for c in _candidates(query, kind):
+                if c["id"] in used or c["ref"] in excluded or c["ref"] in seen:
+                    continue
+                if kind == "video" and c.get("duration", 0) < min(need_seconds, 6):
+                    continue
+                if c["quality"] < (0.9 if kind == "video" else 0.6):
+                    continue
+                seen.add(c["ref"])
+                c["score"] = _score(c, want_words | _words(query), avoid, want_kind)
+                pool.append(c)
+        if pool and max(c["score"] for c in pool) >= 3.0:
+            break                    # good on-topic match in the preferred kind; no need to look further
+    pool.sort(key=lambda c: c["score"], reverse=True)
+    return pool
+
+
 def pick(scene, index, seed, used, need_seconds):
     """Return {'path', 'kind', 'credit'} for a scene: the most on-topic, on-mood visual not used yet."""
     if scene.get("pin"):
         choice = _pinned(scene["pin"])
     else:
-        want_kind = scene.get("visual", "photo")
-        queries = [scene["query"]] + scene.get("fallback_queries", [])
-        want_words = set().union(*(_words(q) for q in queries[:1]))
-        allow = _words(" ".join(scene.get("allow", [])))
-        avoid = (MOOD_AVOID - want_words - allow) | _words(" ".join(scene.get("avoid", [])))
-        excluded = set(scene.get("exclude", []))
-        pool, seen = [], set()
-        for kind in (want_kind, "photo" if want_kind == "video" else "video"):
-            for query in queries:
-                for c in _candidates(query, kind):
-                    if c["id"] in used or c["ref"] in excluded or c["ref"] in seen:
-                        continue
-                    if kind == "video" and c.get("duration", 0) < min(need_seconds, 6):
-                        continue
-                    if c["quality"] < (0.9 if kind == "video" else 0.6):
-                        continue
-                    seen.add(c["ref"])
-                    c["score"] = _score(c, want_words | _words(query), avoid, want_kind)
-                    pool.append(c)
-            if pool and max(c["score"] for c in pool) >= 3.0:
-                break                # good on-topic match in the preferred kind; no need to look further
+        pool = ranked(scene, used, need_seconds)
         if not pool:
             raise SystemExit(f"No usable visual found for scene {index + 1}: '{scene['query']}'. "
                              "Try a simpler search phrase or add fallback_queries.")
-        pool.sort(key=lambda c: c["score"], reverse=True)
-        top = [c for c in pool[:3] if c["score"] >= pool[0]["score"] - 0.5]
+        top =[c for c in pool[:3] if c["score"] >= pool[0]["score"] - 0.5]
         choice = random.Random(f"{seed}-{index}").choice(top)
     used.add(choice["id"])
     ext = ".mp4" if choice["kind"] == "video" else ".jpg"
