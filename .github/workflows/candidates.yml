@@ -14,7 +14,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   candidates:
@@ -46,8 +46,10 @@ jobs:
           EPISODES: ${{ github.event.inputs.episodes }}
         run: python -m studio.candidates $EPISODES
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: candidates
-          path: out/candidates/*.jpg
-          retention-days: 7
+      - name: Publish the sheets as the "candidates" pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete candidates --yes --cleanup-tag || true
+          gh release create candidates out/candidates/*.jpg --prerelease --title "Stock candidates" \
+            --notes "Contact sheets from the latest Stock candidates run. Each tile shows the ref to use as a scene's pin."
