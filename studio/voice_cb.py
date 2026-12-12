@@ -23,13 +23,34 @@ torch.set_num_threads(max(1, os.cpu_count() or 1))
 TAG = re.compile(r"\[(clear throat|sigh|shush|cough|groan|sniff|gasp|chuckle|laugh)\]\s*", re.I)
 
 
-NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven",
-       "8": "eight", "9": "nine"}
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+       "seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+SAME = {"know": "no", "knew": "new", "too": "to", "two": "to", "there": "their", "theyre": "their",
+        "your": "youre", "its": "it", "ok": "okay"}       # sound-alikes the check should not count as mistakes
+PASS = 0.9          # a take must match the script this closely, or it is re-recorded
+TAKES = 4
+
+
+def _number(n):
+    n = int(n)
+    if n < 20:
+        return [ONES[n]]
+    if n < 100:
+        return [TENS[n // 10]] + ([ONES[n % 10]] if n % 10 else [])
+    if 2000 <= n < 2010:
+        return ["two", "thousand"] + (_number(n % 10) if n % 10 else [])
+    if 1100 <= n < 2100:                       # years are said in pairs: 2019 -> twenty nineteen
+        return _number(n // 100) + (_number(n % 100) if n % 100 >= 10 else ["oh"] + _number(n % 100))
+    return list(str(n))
 
 
 def _words(text):
-    text = TAG.sub("", text).lower().replace("'", "")
-    return [NUM.get(w, w) for w in re.findall(r"[a-z]+|\d", text)]
+    text = TAG.sub("", text).lower().replace("'", "").replace("\u2019", "")
+    out = []
+    for w in re.findall(r"[a-z]+|\d+", text):
+        out += _number(w) if w.isdigit() else [w]
+    return [SAME.get(w, w) for w in out]
 
 
 def _asr():
@@ -73,7 +94,7 @@ def main(job_path):
     for line in job["lines"]:
         text = line["text"] if turbo else TAG.sub("", line["text"])   # standard model would read tags aloud
         best = None
-        for attempt in range(3):
+        for attempt in range(TAKES):
             t = time.time()
             if turbo:
                 wav = model.generate(text, temperature=float(job.get("temperature", 0.8)))
@@ -86,9 +107,9 @@ def main(job_path):
                   flush=True)
             if best is None or score > best[0]:
                 best = (score, wav)
-            if score >= 0.8:
+            if score >= PASS:
                 break
-        if best[0] < 0.8:
+        if best[0] < PASS:
             print(f"  WARNING: best take only matched {best[0]:.0%}: {text!r}", flush=True)
         ta.save(line["out"], best[1], model.sr)
 
